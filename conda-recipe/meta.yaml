@@ -9,10 +9,14 @@ source:
   path: ..
 
 build:
-  number: 0
+  # Pure Python: one package serves Windows and Linux, so CI builds it once.
+  noarch: python
+  # Bumped from 0 so the noarch build outranks the old win-64/linux-64 builds of
+  # the same version already on the channel.
+  number: 1
   script: {{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv
   entry_points:
-    - osdagbridge-cli=osdagbridge_core.cli.__main__:main
+    - osdagbridge-cli=osdagbridge_core.cli.__main__:cli
 
 requirements:
   host:
@@ -26,25 +30,30 @@ requirements:
     - pip
     - osdag
     - pythonocc-core
-    - numpy >=1.21.0
-    - scipy >=1.10.1
+    - numpy >=2.4.6
+    - scipy >=1.17.1
     - pandas >=1.5.0
     - matplotlib-base >=3.5
     - mplcursors
     - pillow
     - fiona
     - shapely
-    - xarray
+    - xarray >=2026.7.0
     - ifcopenshell
     - plotly
-    - setu
+    - pyyaml
+    - click
+    - numba >=0.68.1
+    - pylatex
 
 test:
   imports:
     - osdagbridge_core
     - osdagbridge_core.core
     - osdagbridge_core.cli
+    - osdagbridge_core.core.solvers.setu.analysis_engine
     - ospgrillage
+    - setu
 
 about:
   home: https://github.com/osdagbridge/OsdagBridge-Core

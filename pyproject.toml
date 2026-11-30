@@ -85,6 +85,8 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["osdagbridge_core*", "ospgrillage*"]
+namespaces = true
 
 # Entry points
 [project.scripts]
